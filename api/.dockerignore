@@ -1,0 +1,8 @@
+var/
+vendor/
+.git
+docker-compose.yml
+compose.yaml
+compose.override.yaml
+.env.local
+.env.*.local

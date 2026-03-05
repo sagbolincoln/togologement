@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TogoLogement — Présentation Investisseurs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-light: #14b8a6;
+            --primary-dark: #0d5c56;
+            --primary-bg: #f0fdfa;
+            --accent: #f59e0b;
+            --accent-light: #fbbf24;
+            --accent-bg: #fffbeb;
+            --dark: #0f172a;
+            --dark-soft: #1e293b;
+            --text: #334155;
+            --text-light: #64748b;
+            --text-lighter: #94a3b8;
+            --border: #e2e8f0;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --danger: #ef4444;
+            --success: #22c55e;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+            --radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+        /* ===== NAV ===== */
+        nav {
+            position: fixed; top: 0; left: 0; width: 280px; height: 100vh;
+            background: var(--dark); color: #fff; overflow-y: auto; z-index: 100;
+            display: flex; flex-direction: column;
+        }
+        nav::-webkit-scrollbar { width: 4px; }
+        nav::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+
+        .nav-header {
+            padding: 28px 28px 24px; border-bottom: 1px solid #1e293b;
+            background: linear-gradient(135deg, var(--primary-dark), var(--dark));
+        }
+        .nav-logo { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+        .nav-logo span { color: var(--primary-light); }
+        .nav-tagline { font-size: 12px; color: var(--text-lighter); margin-top: 4px; }
+
+        .nav-body { padding: 16px 0; flex: 1; }
+        .nav-section { padding: 20px 28px 8px; font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #475569; font-weight: 600; }
+        nav a {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 28px; color: #94a3b8; text-decoration: none;
+            font-size: 13.5px; font-weight: 400; transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        nav a:hover { color: #e2e8f0; background: #1e293b; }
+        nav a.active { color: var(--primary-light); background: rgba(20,184,166,0.08); border-left-color: var(--primary-light); font-weight: 500; }
+        nav a .nav-icon { width: 18px; text-align: center; font-size: 14px; }
+
+        .nav-footer { padding: 20px 28px; border-top: 1px solid #1e293b; font-size: 11px; color: #475569; }
+
+        /* ===== MAIN ===== */
+        main { margin-left: 280px; padding: 48px 64px 80px; }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary-dark) 50%, var(--primary) 100%);
+            border-radius: var(--radius); padding: 72px 56px; margin-bottom: 40px;
+            color: #fff; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -30%; right: -10%; width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(20,184,166,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: ''; position: absolute; bottom: -40%; left: 10%; width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(245,158,11,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 3px; color: var(--primary-light); margin-bottom: 16px; position: relative; }
+        .hero h1 { font-size: 48px; font-weight: 900; letter-spacing: -1.5px; line-height: 1.1; position: relative; max-width: 700px; }
+        .hero h1 span { color: var(--primary-light); }
+        .hero .hero-desc { font-size: 18px; color: #cbd5e1; margin-top: 16px; position: relative; max-width: 600px; line-height: 1.7; }
+        .hero-stats { display: flex; gap: 40px; margin-top: 40px; position: relative; }
+        .hero-stat-value { font-size: 36px; font-weight: 800; color: #fff; }
+        .hero-stat-label { font-size: 13px; color: #94a3b8; margin-top: 2px; }
+
+        /* ===== SECTIONS ===== */
+        section {
+            background: var(--white); border-radius: var(--radius); padding: 48px 52px;
+            margin-bottom: 28px; box-shadow: var(--shadow); border: 1px solid var(--border);
+        }
+        h2 {
+            font-size: 24px; font-weight: 700; color: var(--dark); margin-bottom: 8px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        h2 .icon { font-size: 26px; }
+        .section-desc { font-size: 15px; color: var(--text-light); margin-bottom: 28px; }
+        h3 { font-size: 17px; font-weight: 600; color: var(--dark-soft); margin: 28px 0 12px; }
+        p { margin-bottom: 12px; color: var(--text); font-size: 15px; }
+        ul { padding-left: 20px; color: var(--text); margin-bottom: 16px; }
+        li { margin-bottom: 6px; font-size: 15px; }
+        strong { color: var(--dark-soft); font-weight: 600; }
+
+        /* ===== PROBLEM / SOLUTION ===== */
+        .problem-solution { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0; }
+        .ps-card {
+            border-radius: 14px; padding: 32px; position: relative; overflow: hidden;
+        }
+        .ps-card.problem { background: linear-gradient(135deg, #fef2f2, #fff1f2); border: 1px solid #fecaca; }
+        .ps-card.solution { background: linear-gradient(135deg, #f0fdfa, #ecfdf5); border: 1px solid #99f6e4; }
+        .ps-card h3 { margin-top: 0; font-size: 18px; }
+        .ps-card .ps-icon { font-size: 32px; margin-bottom: 12px; }
+        .ps-card ul { margin: 0; }
+        .ps-card.problem li { color: #991b1b; }
+        .ps-card.solution li { color: #065f46; }
+
+        /* ===== STAT CARDS ===== */
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 24px 0; }
+        .stat-card {
+            background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+            padding: 24px; text-align: center; transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .stat-value { font-size: 32px; font-weight: 800; color: var(--primary); }
+        .stat-label { font-size: 12px; color: var(--text-light); margin-top: 4px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* ===== FEATURE CARDS ===== */
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 24px 0; }
+        .feature-card {
+            background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+            padding: 28px; transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+        .feature-icon { font-size: 32px; margin-bottom: 14px; }
+        .feature-card h4 { font-size: 16px; font-weight: 600; color: var(--dark); margin-bottom: 8px; }
+        .feature-card p { font-size: 14px; color: var(--text-light); margin: 0; line-height: 1.6; }
+
+        /* ===== BADGES ===== */
+        .badge {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;
+        }
+        .badge-green { background: #ecfdf5; color: #065f46; }
+        .badge-orange { background: #fff7ed; color: #9a3412; }
+        .badge-blue { background: #eff6ff; color: #1e40af; }
+        .badge-purple { background: #faf5ff; color: #6b21a8; }
+        .badge-teal { background: var(--primary-bg); color: var(--primary-dark); }
+
+        /* ===== TABLES ===== */
+        .table-wrap { overflow-x: auto; margin: 16px 0 24px; border-radius: 12px; border: 1px solid var(--border); }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th {
+            background: var(--bg); padding: 14px 18px; text-align: left;
+            font-weight: 600; color: var(--dark-soft); font-size: 12px;
+            text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 2px solid var(--border);
+        }
+        td { padding: 12px 18px; border-bottom: 1px solid #f1f5f9; color: var(--text); }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #f8fafc; }
+
+        /* ===== DIAGRAMS ===== */
+        .diagram { text-align: center; margin: 28px 0; }
+        .diagram img {
+            max-width: 100%; border-radius: 12px; border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm); transition: transform 0.3s;
+        }
+        .diagram img:hover { transform: scale(1.01); }
+        .diagram figcaption { font-size: 13px; color: var(--text-light); margin-top: 10px; font-style: italic; }
+
+        /* ===== STEPS ===== */
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 28px 0; }
+        .step {
+            background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+            padding: 28px 22px; text-align: center; position: relative;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .step:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .step-num {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff; font-weight: 700; font-size: 18px; margin-bottom: 14px;
+        }
+        .step h4 { font-size: 15px; margin-bottom: 6px; color: var(--dark); }
+        .step p { font-size: 13.5px; margin: 0; color: var(--text-light); }
+
+        /* ===== TIMELINE ===== */
+        .timeline { position: relative; padding-left: 40px; margin: 28px 0; }
+        .timeline::before { content: ''; position: absolute; left: 16px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(to bottom, var(--primary), var(--border)); }
+        .timeline-item { position: relative; margin-bottom: 32px; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-dot {
+            position: absolute; left: -40px; top: 4px;
+            width: 32px; height: 32px; border-radius: 50%;
+            background: var(--white); border: 3px solid var(--primary);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 700; color: var(--primary); z-index: 1;
+        }
+        .timeline-item.done .timeline-dot { background: var(--primary); color: #fff; }
+        .timeline-item h4 { font-size: 16px; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+        .timeline-item p { font-size: 14px; color: var(--text-light); margin: 0; }
+        .timeline-badge { display: inline-block; padding: 3px 12px; border-radius: 12px; font-size: 11px; font-weight: 600; margin-left: 8px; }
+        .tb-done { background: #ecfdf5; color: #065f46; }
+        .tb-progress { background: #eff6ff; color: #1e40af; }
+        .tb-planned { background: #f1f5f9; color: #475569; }
+
+        /* ===== BUSINESS MODEL ===== */
+        .model-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin: 24px 0; }
+        .model-card {
+            background: linear-gradient(135deg, var(--dark), var(--dark-soft));
+            border-radius: 14px; padding: 28px; color: #fff;
+            transition: transform 0.2s;
+        }
+        .model-card:hover { transform: translateY(-3px); }
+        .model-card .model-icon { font-size: 28px; margin-bottom: 12px; }
+        .model-card h4 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+        .model-card p { font-size: 13.5px; color: #94a3b8; margin: 0; line-height: 1.6; }
+        .model-card .model-tag { display: inline-block; margin-top: 12px; padding: 3px 10px; border-radius: 8px; background: rgba(20,184,166,0.2); color: var(--primary-light); font-size: 11px; font-weight: 600; }
+
+        /* ===== MARKET ===== */
+        .market-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 24px 0; }
+        .market-card {
+            border-radius: 14px; padding: 32px; text-align: center;
+            transition: transform 0.2s;
+        }
+        .market-card:hover { transform: translateY(-3px); }
+        .market-card.tam { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #93c5fd; }
+        .market-card.sam { background: linear-gradient(135deg, #f0fdfa, #ccfbf1); border: 1px solid #5eead4; }
+        .market-card.som { background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1px solid #6ee7b7; }
+        .market-card .market-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+        .market-card.tam .market-label { color: #1e40af; }
+        .market-card.sam .market-label { color: #0f766e; }
+        .market-card.som .market-label { color: #065f46; }
+        .market-card .market-value { font-size: 36px; font-weight: 800; color: var(--dark); }
+        .market-card .market-desc { font-size: 13px; color: var(--text-light); margin-top: 6px; }
+
+        /* ===== ADVANTAGE ===== */
+        .advantage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 24px 0; }
+        .advantage-card {
+            background: var(--white); border: 2px solid var(--border); border-radius: 14px;
+            padding: 24px; text-align: center; transition: all 0.2s;
+        }
+        .advantage-card:hover { border-color: var(--primary-light); transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .advantage-icon { font-size: 28px; margin-bottom: 10px; }
+        .advantage-card h4 { font-size: 14px; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+        .advantage-card p { font-size: 13px; color: var(--text-light); margin: 0; }
+
+        /* ===== TEAM PLACEHOLDER ===== */
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 24px 0; }
+        .team-card {
+            background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+            padding: 28px; text-align: center;
+        }
+        .team-avatar {
+            width: 64px; height: 64px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 24px; color: #fff; margin-bottom: 12px;
+        }
+        .team-card h4 { font-size: 15px; font-weight: 600; color: var(--dark); margin-bottom: 2px; }
+        .team-card .team-role { font-size: 13px; color: var(--primary); font-weight: 500; }
+        .team-card p { font-size: 12.5px; color: var(--text-light); margin-top: 8px; margin-bottom: 0; }
+
+        /* ===== CTA ===== */
+        .cta {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            border-radius: var(--radius); padding: 56px; text-align: center;
+            color: #fff; margin-bottom: 28px; position: relative; overflow: hidden;
+        }
+        .cta::before {
+            content: ''; position: absolute; top: -50%; right: -20%; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .cta h2 { color: #fff; justify-content: center; font-size: 28px; margin-bottom: 12px; position: relative; }
+        .cta p { color: #a7f3d0; font-size: 16px; max-width: 600px; margin: 0 auto; position: relative; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            main { padding: 32px 40px; }
+            section { padding: 36px; }
+            .problem-solution { grid-template-columns: 1fr; }
+            .market-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 900px) {
+            nav { display: none; }
+            main { margin-left: 0; padding: 20px 16px; }
+            section { padding: 28px 22px; }
+            .hero { padding: 40px 28px; }
+            .hero h1 { font-size: 32px; }
+            .hero-stats { flex-direction: column; gap: 20px; }
+            .steps, .feature-grid, .model-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-header">
+        <div class="nav-logo">Togo<span>Logement</span></div>
+        <div class="nav-tagline">Pitch Investisseurs</div>
+    </div>
+    <div class="nav-body">
+        <div class="nav-section">Vision</div>
+        <a href="#hero"><span class="nav-icon">&#9679;</span> Accueil</a>
+        <a href="#probleme"><span class="nav-icon">&#9679;</span> Probl&egrave;me & Solution</a>
+        <a href="#marche"><span class="nav-icon">&#9679;</span> Le march&eacute;</a>
+        <div class="nav-section">Produit</div>
+        <a href="#fonctionnalites"><span class="nav-icon">&#9679;</span> Fonctionnalit&eacute;s</a>
+        <a href="#utilisateurs"><span class="nav-icon">&#9679;</span> Utilisateurs</a>
+        <a href="#flux"><span class="nav-icon">&#9679;</span> Parcours location</a>
+        <a href="#technologie"><span class="nav-icon">&#9679;</span> Technologie</a>
+        <div class="nav-section">Business</div>
+        <a href="#business"><span class="nav-icon">&#9679;</span> Mod&egrave;le &eacute;conomique</a>
+        <a href="#avantages"><span class="nav-icon">&#9679;</span> Avantages concurrentiels</a>
+        <div class="nav-section">&Eacute;volution</div>
+        <a href="#perspectives"><span class="nav-icon">&#9679;</span> Perspectives</a>
+        <a href="#roadmap"><span class="nav-icon">&#9679;</span> Roadmap</a>
+    </div>
+    <div class="nav-footer">
+        Confidentiel &mdash; Mars 2026
+    </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+    <div class="hero-eyebrow">&#127468;&#127481; Immobilier digital au Togo</div>
+    <h1>Digitaliser le march&eacute; du <span>logement togolais</span></h1>
+    <p class="hero-desc">TogoLogement est la premi&egrave;re plateforme web d&eacute;di&eacute;e &agrave; la recherche, publication et gestion de biens immobiliers au Togo. Location et achat, tout en un.</p>
+    <div class="hero-stats">
+        <div>
+            <div class="hero-stat-value">8.5M</div>
+            <div class="hero-stat-label">Population du Togo</div>
+        </div>
+        <div>
+            <div class="hero-stat-value">63%</div>
+            <div class="hero-stat-label">Taux d'urbanisation croissant</div>
+        </div>
+        <div>
+            <div class="hero-stat-value">0</div>
+            <div class="hero-stat-label">Plateforme d&eacute;di&eacute;e existante</div>
+        </div>
+        <div>
+            <div class="hero-stat-value">6</div>
+            <div class="hero-stat-label">Villes couvertes</div>
+        </div>
+    </div>
+</div>
+
+<!-- PROBLEME & SOLUTION -->
+<section id="probleme">
+    <h2><span class="icon">&#128161;</span> Probl&egrave;me & Solution</h2>
+    <p class="section-desc">Un march&eacute; immobilier fragment&eacute; qui attend sa r&eacute;volution num&eacute;rique.</p>
+
+    <div class="problem-solution">
+        <div class="ps-card problem">
+            <div class="ps-icon">&#9888;&#65039;</div>
+            <h3>Le probl&egrave;me</h3>
+            <ul>
+                <li>Aucune plateforme centralis&eacute;e pour le logement au Togo</li>
+                <li>Recherche par bouche-&agrave;-oreille, r&eacute;seaux sociaux ou agences informelles</li>
+                <li>Pas de transparence sur les prix ni les disponibilit&eacute;s</li>
+                <li>Processus de location enti&egrave;rement papier, lent et peu fiable</li>
+                <li>Pas de protection ni de tra&ccedil;abilit&eacute; pour les locataires</li>
+                <li>Les propri&eacute;taires n'ont aucun outil de gestion num&eacute;rique</li>
+            </ul>
+        </div>
+        <div class="ps-card solution">
+            <div class="ps-icon">&#10024;</div>
+            <h3>Notre solution</h3>
+            <ul>
+                <li>Plateforme web bilingue (FR/EN) avec carte interactive</li>
+                <li>Publication de biens avec photos, localisation GPS et &eacute;quipements</li>
+                <li>Recherche avanc&eacute;e avec filtres multiples et tri</li>
+                <li>Processus de location enti&egrave;rement d&eacute;mat&eacute;rialis&eacute;</li>
+                <li>Contrats g&eacute;n&eacute;r&eacute;s automatiquement et signature en ligne</li>
+                <li>Dashboard propri&eacute;taire avec statistiques et suivi</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- MARCHE -->
+<section id="marche">
+    <h2><span class="icon">&#128200;</span> Opportunit&eacute; de march&eacute;</h2>
+    <p class="section-desc">Le Togo conna&icirc;t une urbanisation acc&eacute;l&eacute;r&eacute;e avec une demande croissante de logements dans les principales villes.</p>
+
+    <div class="market-grid">
+        <div class="market-card tam">
+            <div class="market-label">TAM</div>
+            <div class="market-value">~2M</div>
+            <div class="market-desc">M&eacute;nages urbains au Togo cherchant un logement</div>
+        </div>
+        <div class="market-card sam">
+            <div class="market-label">SAM</div>
+            <div class="market-value">~500K</div>
+            <div class="market-desc">M&eacute;nages connect&eacute;s dans les 6 villes couvertes</div>
+        </div>
+        <div class="market-card som">
+            <div class="market-label">SOM</div>
+            <div class="market-value">~50K</div>
+            <div class="market-desc">Utilisateurs adressables la premi&egrave;re ann&eacute;e</div>
+        </div>
+    </div>
+
+    <div class="stat-grid">
+        <div class="stat-card"><div class="stat-value">63%</div><div class="stat-label">Urbanisation</div></div>
+        <div class="stat-card"><div class="stat-value">75%</div><div class="stat-label">P&eacute;n&eacute;tration mobile</div></div>
+        <div class="stat-card"><div class="stat-value">+4%</div><div class="stat-label">Croissance annuelle</div></div>
+        <div class="stat-card"><div class="stat-value">35%</div><div class="stat-label">Acc&egrave;s internet</div></div>
+    </div>
+</section>
+
+<!-- FONCTIONNALITES -->
+<section id="fonctionnalites">
+    <h2><span class="icon">&#9889;</span> Fonctionnalit&eacute;s cl&eacute;s</h2>
+    <p class="section-desc">Une plateforme compl&egrave;te qui couvre tout le parcours immobilier.</p>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">&#128269;</div>
+            <h4>Recherche intelligente</h4>
+            <p>Recherche textuelle instantan&eacute;e, filtres par type, ville, prix, pi&egrave;ces, &eacute;quipements. Tri par pertinence, prix ou date.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128506;</div>
+            <h4>Carte interactive</h4>
+            <p>Visualisation g&eacute;ographique de tous les biens avec pr&eacute;visualisation au clic. Recherche par zone.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#127968;</div>
+            <h4>Publication compl&egrave;te</h4>
+            <p>Annonces bilingues avec galerie photos, localisation GPS, 12 types d'&eacute;quipements, prix en multi-devises (FCFA, EUR, USD).</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128221;</div>
+            <h4>Contrats d&eacute;mat&eacute;rialis&eacute;s</h4>
+            <p>G&eacute;n&eacute;ration automatique de contrats PDF, signature &eacute;lectronique, suivi du statut en temps r&eacute;el.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128202;</div>
+            <h4>Dashboards personnalis&eacute;s</h4>
+            <p>Tableaux de bord adapt&eacute;s &agrave; chaque r&ocirc;le : statistiques, suivi des demandes, gestion des paiements.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128172;</div>
+            <h4>Contact direct</h4>
+            <p>Formulaire de contact, boutons WhatsApp et appel. Compteurs de vues et d'int&eacute;r&ecirc;t pour les propri&eacute;taires.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#127760;</div>
+            <h4>Bilingue FR / EN</h4>
+            <p>Interface compl&egrave;tement traduite avec d&eacute;tection automatique de la langue. March&eacute; accessible aux expatri&eacute;s.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128274;</div>
+            <h4>S&eacute;curis&eacute; & fiable</h4>
+            <p>Authentification s&eacute;curis&eacute;e, v&eacute;rification des comptes, mod&eacute;ration par l'administration, tra&ccedil;abilit&eacute; compl&egrave;te.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128241;</div>
+            <h4>Responsive mobile</h4>
+            <p>Design adapt&eacute; &agrave; tous les &eacute;crans, navigation tactile, carrousels et filtres optimis&eacute;s pour mobile.</p>
+        </div>
+    </div>
+</section>
+
+<!-- UTILISATEURS -->
+<section id="utilisateurs">
+    <h2><span class="icon">&#128101;</span> Nos utilisateurs</h2>
+    <p class="section-desc">Quatre profils distincts avec des besoins sp&eacute;cifiques.</p>
+
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th>Profil</th><th>Qui</th><th>Ce qu'il peut faire</th></tr></thead>
+        <tbody>
+            <tr>
+                <td><span class="badge badge-green">&#128065; Visiteur</span></td>
+                <td>Tout le monde, sans inscription</td>
+                <td>Rechercher, filtrer, voir les annonces et la carte, contacter les propri&eacute;taires</td>
+            </tr>
+            <tr>
+                <td><span class="badge badge-orange">&#127968; Propri&eacute;taire</span></td>
+                <td>Inscription gratuite</td>
+                <td>Publier et g&eacute;rer ses biens, traiter les demandes, g&eacute;rer les contrats, voir ses statistiques</td>
+            </tr>
+            <tr>
+                <td><span class="badge badge-blue">&#128100; Locataire</span></td>
+                <td>Utilisateur connect&eacute;</td>
+                <td>Faire des demandes de location, signer des contrats, suivre ses paiements</td>
+            </tr>
+            <tr>
+                <td><span class="badge badge-purple">&#128272; Administrateur</span></td>
+                <td>&Eacute;quipe TogoLogement</td>
+                <td>Superviser la plateforme, mod&eacute;rer les annonces, g&eacute;rer les utilisateurs</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+</section>
+
+<!-- FLUX LOCATION -->
+<section id="flux">
+    <h2><span class="icon">&#128260;</span> Parcours de location</h2>
+    <p class="section-desc">Un processus enti&egrave;rement d&eacute;mat&eacute;rialis&eacute;, du premier clic &agrave; l'emm&eacute;nagement.</p>
+
+    <figure class="diagram">
+        <img src="diagrams/flux-location.png" alt="Flux de location">
+        <figcaption>Parcours complet : de la recherche au contrat actif</figcaption>
+    </figure>
+
+    <div class="steps">
+        <div class="step">
+            <div class="step-num">1</div>
+            <h4>D&eacute;couverte</h4>
+            <p>Le locataire recherche un bien via les filtres ou la carte interactive</p>
+        </div>
+        <div class="step">
+            <div class="step-num">2</div>
+            <h4>Demande</h4>
+            <p>Il remplit un formulaire de demande avec ses informations</p>
+        </div>
+        <div class="step">
+            <div class="step-num">3</div>
+            <h4>Validation</h4>
+            <p>Le propri&eacute;taire examine la demande et accepte ou refuse</p>
+        </div>
+        <div class="step">
+            <div class="step-num">4</div>
+            <h4>Contrat</h4>
+            <p>Un contrat PDF est g&eacute;n&eacute;r&eacute; automatiquement</p>
+        </div>
+        <div class="step">
+            <div class="step-num">5</div>
+            <h4>Signature</h4>
+            <p>Les deux parties signent &eacute;lectroniquement</p>
+        </div>
+        <div class="step">
+            <div class="step-num">6</div>
+            <h4>Paiement</h4>
+            <p>Confirmation du paiement, le locataire emm&eacute;nage</p>
+        </div>
+    </div>
+</section>
+
+<!-- TECHNOLOGIE -->
+<section id="technologie">
+    <h2><span class="icon">&#9881;</span> Technologie</h2>
+    <p class="section-desc">Architecture moderne, scalable et s&eacute;curis&eacute;e.</p>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">&#9883;</div>
+            <h4>Frontend moderne</h4>
+            <p>Interface utilisateur r&eacute;active construite avec les derni&egrave;res technologies JavaScript. Design responsive mobile-first.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128640;</div>
+            <h4>API REST robuste</h4>
+            <p>Backend PHP avec framework entreprise, API standardis&eacute;e et document&eacute;e. Architecture d&eacute;coupl&eacute;e frontend/backend.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128274;</div>
+            <h4>S&eacute;curit&eacute; renforc&eacute;e</h4>
+            <p>Authentification par token, chiffrement des donn&eacute;es, contr&ocirc;le d'acc&egrave;s par r&ocirc;le, protection contre les attaques courantes.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128506;</div>
+            <h4>Cartographie</h4>
+            <p>Int&eacute;gration de cartes open-source avec g&eacute;olocalisation, marqueurs interactifs et recherche spatiale.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128196;</div>
+            <h4>G&eacute;n&eacute;ration de documents</h4>
+            <p>Contrats PDF g&eacute;n&eacute;r&eacute;s automatiquement avec toutes les informations l&eacute;gales et les signatures.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#127760;</div>
+            <h4>Multi-langue natif</h4>
+            <p>Syst&egrave;me d'internationalisation int&eacute;gr&eacute; permettant l'ajout facile de nouvelles langues (Ew&eacute;, Kabye...).</p>
+        </div>
+    </div>
+</section>
+
+<!-- BUSINESS MODEL -->
+<section id="business">
+    <h2><span class="icon">&#128176;</span> Mod&egrave;le &eacute;conomique</h2>
+    <p class="section-desc">Plusieurs sources de revenus pour une croissance durable.</p>
+
+    <div class="model-grid">
+        <div class="model-card">
+            <div class="model-icon">&#11088;</div>
+            <h4>Annonces premium</h4>
+            <p>Les propri&eacute;taires paient pour mettre en avant leurs biens en page d'accueil et en t&ecirc;te des r&eacute;sultats de recherche.</p>
+            <div class="model-tag">Revenus r&eacute;currents</div>
+        </div>
+        <div class="model-card">
+            <div class="model-icon">&#128178;</div>
+            <h4>Commission sur transactions</h4>
+            <p>Commission sur les paiements de loyer et caution effectu&eacute;s via la plateforme (TMoney, Flooz, virement).</p>
+            <div class="model-tag">Scalable</div>
+        </div>
+        <div class="model-card">
+            <div class="model-icon">&#128188;</div>
+            <h4>Abonnement propri&eacute;taire</h4>
+            <p>Offre Pro pour les propri&eacute;taires multi-biens : analytics avanc&eacute;s, publication illimit&eacute;e, priorit&eacute; support.</p>
+            <div class="model-tag">Pr&eacute;visible</div>
+        </div>
+        <div class="model-card">
+            <div class="model-icon">&#127970;</div>
+            <h4>Partenariats agences</h4>
+            <p>API pour les agences immobili&egrave;res : publication crois&eacute;e, outils de gestion, visibilit&eacute; premium.</p>
+            <div class="model-tag">B2B</div>
+        </div>
+        <div class="model-card">
+            <div class="model-icon">&#128230;</div>
+            <h4>Services compl&eacute;mentaires</h4>
+            <p>Marketplace de services : d&eacute;m&eacute;nagement, assurance habitation, diagnostics, ameublement.</p>
+            <div class="model-tag">Marketplace</div>
+        </div>
+        <div class="model-card">
+            <div class="model-icon">&#128202;</div>
+            <h4>Donn&eacute;es immobili&egrave;res</h4>
+            <p>Rapports de march&eacute; et tendances des prix pour les professionnels de l'immobilier et les institutions.</p>
+            <div class="model-tag">Data</div>
+        </div>
+    </div>
+</section>
+
+<!-- AVANTAGES -->
+<section id="avantages">
+    <h2><span class="icon">&#127942;</span> Avantages concurrentiels</h2>
+    <p class="section-desc">Ce qui nous distingue sur le march&eacute; togolais.</p>
+
+    <div class="advantage-grid">
+        <div class="advantage-card">
+            <div class="advantage-icon">&#127468;&#127481;</div>
+            <h4>Premier sur le march&eacute;</h4>
+            <p>Aucune plateforme d&eacute;di&eacute;e au logement n'existe au Togo. First-mover advantage.</p>
+        </div>
+        <div class="advantage-card">
+            <div class="advantage-icon">&#128221;</div>
+            <h4>Processus complet</h4>
+            <p>Seule solution couvrant tout le parcours : recherche, demande, contrat, signature, paiement.</p>
+        </div>
+        <div class="advantage-card">
+            <div class="advantage-icon">&#127760;</div>
+            <h4>Bilingue natif</h4>
+            <p>Fran&ccedil;ais et anglais pour toucher les locaux et la diaspora / expatri&eacute;s.</p>
+        </div>
+        <div class="advantage-card">
+            <div class="advantage-icon">&#128506;</div>
+            <h4>G&eacute;olocalisation</h4>
+            <p>Carte interactive avec coordonn&eacute;es GPS pr&eacute;cises, unique sur le march&eacute; togolais.</p>
+        </div>
+        <div class="advantage-card">
+            <div class="advantage-icon">&#128241;</div>
+            <h4>Mobile-first</h4>
+            <p>Adapt&eacute; &agrave; l'usage mobile dominant en Afrique de l'Ouest.</p>
+        </div>
+        <div class="advantage-card">
+            <div class="advantage-icon">&#128640;</div>
+            <h4>Scalable r&eacute;gionalement</h4>
+            <p>Architecture con&ccedil;ue pour s'&eacute;tendre au B&eacute;nin, Ghana, Burkina Faso.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PERSPECTIVES -->
+<section id="perspectives">
+    <h2><span class="icon">&#128302;</span> Perspectives d'avenir</h2>
+    <p class="section-desc">Un produit MVP fonctionnel avec un fort potentiel d'&eacute;volution.</p>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">&#128178;</div>
+            <h4>Paiement mobile int&eacute;gr&eacute;</h4>
+            <p>Int&eacute;gration TMoney et Flooz pour le paiement de loyer et caution directement sur la plateforme.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128276;</div>
+            <h4>Notifications temps r&eacute;el</h4>
+            <p>Push, email et SMS pour les nouvelles demandes, signatures, rappels d'&eacute;ch&eacute;ance de loyer.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128241;</div>
+            <h4>Application mobile native</h4>
+            <p>App iOS/Android avec notifications push, g&eacute;olocalisation et mode hors-ligne.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128172;</div>
+            <h4>Messagerie int&eacute;gr&eacute;e</h4>
+            <p>Chat en temps r&eacute;el entre propri&eacute;taires et locataires sans quitter la plateforme.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#127775;</div>
+            <h4>Avis v&eacute;rifi&eacute;s</h4>
+            <p>Notations apr&egrave;s location pour cr&eacute;er un climat de confiance et de transparence.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#129302;</div>
+            <h4>Assistant IA</h4>
+            <p>Recommandations personnalis&eacute;es et chatbot pour aider les visiteurs &agrave; trouver le bien id&eacute;al.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#127891;</div>
+            <h4>V&eacute;rification d'identit&eacute;</h4>
+            <p>KYC pour v&eacute;rifier propri&eacute;taires et locataires. Badge "v&eacute;rifi&eacute;" pour la confiance.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128247;</div>
+            <h4>Visite virtuelle 360&deg;</h4>
+            <p>Photos 360&deg; pour visiter un bien &agrave; distance avant de se d&eacute;placer.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#127757;</div>
+            <h4>Expansion r&eacute;gionale</h4>
+            <p>Extension au B&eacute;nin, Ghana, Burkina Faso avec adaptation des devises et r&eacute;glementations locales.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+    <h2><span class="icon">&#128197;</span> Roadmap</h2>
+    <p class="section-desc">Un plan d'ex&eacute;cution clair en 5 phases.</p>
+
+    <div class="timeline">
+        <div class="timeline-item done">
+            <div class="timeline-dot">&#10003;</div>
+            <h4>Phase 1 &mdash; MVP <span class="timeline-badge tb-done">Livr&eacute;</span></h4>
+            <p>Plateforme compl&egrave;te : recherche, publication, demandes de location, contrats d&eacute;mat&eacute;rialis&eacute;s, administration. Interface bilingue et responsive.</p>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot">2</div>
+            <h4>Phase 2 &mdash; Engagement <span class="timeline-badge tb-progress">Q2 2026</span></h4>
+            <p>Notifications email/SMS, favoris, profil utilisateur &eacute;ditable, am&eacute;lioration UX mobile. Premiers partenariats avec des agences &agrave; Lom&eacute;.</p>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot">3</div>
+            <h4>Phase 3 &mdash; Mon&eacute;tisation <span class="timeline-badge tb-planned">Q4 2026</span></h4>
+            <p>Paiement mobile (TMoney/Flooz), annonces premium, abonnements propri&eacute;taires Pro, messagerie temps r&eacute;el.</p>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot">4</div>
+            <h4>Phase 4 &mdash; Croissance <span class="timeline-badge tb-planned">2027</span></h4>
+            <p>Application mobile native, avis v&eacute;rifi&eacute;s, assistant IA, analytics avanc&eacute;s, visite virtuelle 360&deg;. Objectif : 50 000 utilisateurs actifs.</p>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot">5</div>
+            <h4>Phase 5 &mdash; Expansion <span class="timeline-badge tb-planned">2028</span></h4>
+            <p>Lancement au B&eacute;nin et Ghana, API publique pour agences, marketplace de services (d&eacute;m&eacute;nagement, assurance), v&eacute;rification KYC.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+    <h2>&#128640; Investissez dans l'immobilier digital togolais</h2>
+    <p>TogoLogement est pr&ecirc;t &agrave; transformer un march&eacute; de plusieurs millions de m&eacute;nages. Le MVP est livr&eacute;, la technologie est solide, le march&eacute; est vierge.</p>
+</div>
+
+</main>
+
+<script>
+// Scroll spy
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks = document.querySelectorAll('nav a[href^="#"]');
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach(a => {
+                a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+            });
+        }
+    });
+}, { rootMargin: '-20% 0px -60% 0px' });
+sections.forEach(s => observer.observe(s));
+
+navLinks.forEach(a => {
+    a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+version: "3.8"
+services:
+    mysql:
+        image: mysql:8.0
+        command:
+            - --character-set-server=utf8mb4
+            - --collation-server=utf8mb4_unicode_ci
+            - --explicit-defaults-for-timestamp=1
+            - --sql-mode=STRICT_ALL_TABLES,STRICT_TRANS_TABLES
+            - --innodb-flush-log-at-trx-commit=0
+            - --innodb-doublewrite=0
+            - --max-allowed-packet=256M
+        container_name: togologement-mysql
+        ports:
+            - "3306:3306"
+        volumes:
+            - mysql_data:/var/lib/mysql:delegated
+        networks:
+            togologement:
+                aliases:
+                    - database
+        environment:
+            MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+            MYSQL_DATABASE: togologement
+
+    phpmyadmin:
+        container_name: togologement-phpmyadmin
+        image: phpmyadmin/phpmyadmin
+        depends_on:
+            - mysql
+        networks:
+            - togologement
+        environment:
+            PMA_HOST: database
+            PMA_USER: root
+            PMA_PASSWORD:
+            UPLOAD_LIMIT: 128M
+        ports:
+            - "8081:80"
+
+networks:
+    togologement:
+        external: true
+
+volumes:
+    mysql_data:

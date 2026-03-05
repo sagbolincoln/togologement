@@ -1,0 +1,9 @@
+vich_uploader:
+    db_driver: orm
+    metadata:
+        type: attribute
+    mappings:
+        property_images:
+            uri_prefix: /uploads/properties
+            upload_destination: '%kernel.project_dir%/public/uploads/properties'
+            namer: Vich\UploaderBundle\Naming\UniqidNamer

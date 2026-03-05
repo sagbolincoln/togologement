@@ -1,0 +1,22 @@
+services:
+  api:
+    build: .
+    container_name: logement-api
+    ports:
+      - "8001:80"
+    environment:
+      DATABASE_URL: "mysql://root:@database:3306/togologement?serverVersion=8.0&charset=utf8mb4"
+      APP_ENV: dev
+      JWT_PASSPHRASE: "6f85afa7afd00e2e10903787e014ae6daa046a784ef6dbde3c1892ab83ded0f8"
+    volumes:
+      - .:/var/www/html
+      - api_uploads:/var/www/html/public/uploads
+    networks:
+      - togologement
+
+volumes:
+  api_uploads:
+
+networks:
+  togologement:
+    external: true

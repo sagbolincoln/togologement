@@ -1,0 +1,30 @@
+# Dependencies
+api/vendor/
+frontend/node_modules/
+
+# IDE
+.idea/
+
+# Env
+api/.env.local
+api/.env.*.local
+
+# Cache & logs
+api/var/
+api/public/uploads/
+
+# JWT keys
+api/config/jwt/*.pem
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+frontend/dist/
+
+# Mermaid source files (keep PNGs)
+docs/diagrams/*.mmd
+
+# PDF source
+docs/pitch-pdf.html

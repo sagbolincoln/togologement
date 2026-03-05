@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TogoLogement — Cahier des Charges</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-light: #14b8a6;
+            --primary-dark: #0d5c56;
+            --primary-bg: #f0fdfa;
+            --accent: #f59e0b;
+            --accent-bg: #fffbeb;
+            --dark: #0f172a;
+            --dark-soft: #1e293b;
+            --text: #334155;
+            --text-light: #64748b;
+            --text-lighter: #94a3b8;
+            --border: #e2e8f0;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.05);
+            --radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+        /* ===== NAV ===== */
+        nav {
+            position: fixed; top: 0; left: 0; width: 280px; height: 100vh;
+            background: var(--dark); color: #fff; overflow-y: auto; z-index: 100;
+            display: flex; flex-direction: column;
+        }
+        nav::-webkit-scrollbar { width: 4px; }
+        nav::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+
+        .nav-header {
+            padding: 28px 28px 24px; border-bottom: 1px solid #1e293b;
+            background: linear-gradient(135deg, var(--primary-dark), var(--dark));
+        }
+        .nav-logo { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+        .nav-logo span { color: var(--primary-light); }
+        .nav-tagline { font-size: 12px; color: var(--text-lighter); margin-top: 4px; }
+
+        .nav-body { padding: 16px 0; flex: 1; }
+        .nav-section { padding: 20px 28px 8px; font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #475569; font-weight: 600; }
+        nav a {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 28px; color: #94a3b8; text-decoration: none;
+            font-size: 13.5px; font-weight: 400; transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        nav a:hover { color: #e2e8f0; background: #1e293b; }
+        nav a.active { color: var(--primary-light); background: rgba(20,184,166,0.08); border-left-color: var(--primary-light); font-weight: 500; }
+        nav a .nav-icon { width: 18px; text-align: center; font-size: 14px; }
+
+        .nav-footer { padding: 20px 28px; border-top: 1px solid #1e293b; font-size: 11px; color: #475569; }
+
+        /* ===== MAIN ===== */
+        main { margin-left: 280px; padding: 48px 64px 80px; }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--dark) 100%);
+            border-radius: var(--radius); padding: 56px 48px; margin-bottom: 40px;
+            color: #fff; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -50%; right: -20%; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(20,184,166,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero h1 { font-size: 40px; font-weight: 800; letter-spacing: -1px; position: relative; }
+        .hero h1 span { color: var(--primary-light); }
+        .hero p { font-size: 18px; color: #94a3b8; margin-top: 8px; position: relative; }
+        .hero-badges { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; position: relative; }
+        .hero-badge {
+            background: rgba(255,255,255,0.1); backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 8px;
+            padding: 8px 16px; font-size: 13px; color: #cbd5e1; font-weight: 500;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            background: var(--white); border-radius: var(--radius); padding: 44px 48px;
+            margin-bottom: 28px; box-shadow: var(--shadow); border: 1px solid var(--border);
+        }
+        h2 {
+            font-size: 22px; font-weight: 700; color: var(--dark); margin-bottom: 24px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        h2 .icon { font-size: 24px; }
+        h3 { font-size: 16px; font-weight: 600; color: var(--dark-soft); margin: 28px 0 12px; }
+        p { margin-bottom: 12px; color: var(--text); font-size: 14.5px; }
+        ul { padding-left: 20px; color: var(--text); margin-bottom: 16px; }
+        li { margin-bottom: 6px; font-size: 14.5px; }
+        strong { color: var(--dark-soft); font-weight: 600; }
+
+        /* ===== STAT CARDS ===== */
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: 24px 0; }
+        .stat-card {
+            background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+            padding: 20px; text-align: center; transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+        .stat-value { font-size: 28px; font-weight: 800; color: var(--primary); }
+        .stat-label { font-size: 12px; color: var(--text-light); margin-top: 4px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* ===== TABLES ===== */
+        .table-wrap { overflow-x: auto; margin: 16px 0 24px; border-radius: 12px; border: 1px solid var(--border); }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        th {
+            background: var(--bg); padding: 14px 18px; text-align: left;
+            font-weight: 600; color: var(--dark-soft); font-size: 12px;
+            text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 2px solid var(--border);
+        }
+        td { padding: 12px 18px; border-bottom: 1px solid #f1f5f9; color: var(--text); }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #f8fafc; }
+        td code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 12px; color: var(--primary-dark); }
+
+        /* ===== BADGES ===== */
+        .badge {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;
+        }
+        .badge-green { background: #ecfdf5; color: #065f46; }
+        .badge-orange { background: #fff7ed; color: #9a3412; }
+        .badge-blue { background: #eff6ff; color: #1e40af; }
+        .badge-purple { background: #faf5ff; color: #6b21a8; }
+        .badge-red { background: #fef2f2; color: #991b1b; }
+        .badge-teal { background: var(--primary-bg); color: var(--primary-dark); }
+
+        /* ===== DIAGRAMS ===== */
+        .diagram { text-align: center; margin: 28px 0; }
+        .diagram img {
+            max-width: 100%; border-radius: 12px; border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm); transition: transform 0.3s;
+        }
+        .diagram img:hover { transform: scale(1.02); }
+        .diagram figcaption { font-size: 13px; color: var(--text-light); margin-top: 10px; font-style: italic; }
+
+        /* ===== SCENARIO BOXES ===== */
+        .scenario {
+            background: var(--bg); border-left: 4px solid var(--primary);
+            padding: 24px 28px; margin: 20px 0; border-radius: 0 12px 12px 0;
+            transition: box-shadow 0.2s;
+        }
+        .scenario:hover { box-shadow: var(--shadow); }
+        .scenario h4 { font-size: 15px; margin-bottom: 8px; color: var(--dark); }
+        .scenario .meta { font-size: 13px; color: var(--text-light); margin-bottom: 12px; }
+        .scenario ol { padding-left: 20px; color: var(--text); }
+        .scenario ol li { margin-bottom: 6px; font-size: 14px; }
+        .scenario .alt {
+            display: inline-block; margin-top: 12px; padding: 6px 14px;
+            background: #fff7ed; color: #9a3412; border-radius: 6px;
+            font-size: 13px; font-style: italic;
+        }
+
+        /* ===== STEPS ===== */
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 28px 0; }
+        .step {
+            background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+            padding: 24px 20px; text-align: center; position: relative;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .step:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .step-num {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff; font-weight: 700; font-size: 16px; margin-bottom: 12px;
+        }
+        .step h4 { font-size: 15px; margin-bottom: 6px; color: var(--dark); }
+        .step p { font-size: 13px; margin: 0; color: var(--text-light); }
+
+        /* ===== FEATURE CARDS ===== */
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 24px 0; }
+        .feature-card {
+            background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+            padding: 28px; transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .feature-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .feature-icon { font-size: 28px; margin-bottom: 12px; }
+        .feature-card h4 { font-size: 15px; font-weight: 600; color: var(--dark); margin-bottom: 8px; }
+        .feature-card p { font-size: 13.5px; color: var(--text-light); margin: 0; }
+
+        /* ===== TIMELINE ===== */
+        .timeline { position: relative; padding-left: 36px; margin: 24px 0; }
+        .timeline::before { content: ''; position: absolute; left: 14px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+        .timeline-item { position: relative; margin-bottom: 28px; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-dot {
+            position: absolute; left: -36px; top: 4px;
+            width: 28px; height: 28px; border-radius: 50%;
+            background: var(--white); border: 3px solid var(--primary);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; font-weight: 700; color: var(--primary); z-index: 1;
+        }
+        .timeline-item.done .timeline-dot { background: var(--primary); color: #fff; }
+        .timeline-item h4 { font-size: 15px; font-weight: 600; color: var(--dark); margin-bottom: 4px; }
+        .timeline-item p { font-size: 13.5px; color: var(--text-light); margin: 0; }
+        .timeline-badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; margin-top: 6px; }
+        .tb-done { background: #ecfdf5; color: #065f46; }
+        .tb-progress { background: #eff6ff; color: #1e40af; }
+        .tb-planned { background: #f1f5f9; color: #475569; }
+
+        /* ===== PRIORITY BADGES ===== */
+        .priority { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+        .priority-high { background: #fef2f2; color: #991b1b; }
+        .priority-medium { background: #fff7ed; color: #9a3412; }
+        .priority-low { background: #f0fdf4; color: #166534; }
+
+        /* ===== TECH STACK ===== */
+        .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 20px 0; }
+        .tech-item {
+            display: flex; align-items: center; gap: 12px;
+            background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+            padding: 14px 18px; font-size: 13.5px; font-weight: 500; color: var(--dark-soft);
+            transition: transform 0.15s;
+        }
+        .tech-item:hover { transform: translateX(4px); }
+        .tech-item .tech-icon { font-size: 20px; }
+        .tech-item small { display: block; font-weight: 400; color: var(--text-light); font-size: 12px; }
+
+        /* ===== DIVIDER ===== */
+        .divider { height: 1px; background: var(--border); margin: 32px 0; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            main { padding: 32px 40px; }
+            section { padding: 32px 36px; }
+        }
+        @media (max-width: 900px) {
+            nav { display: none; }
+            main { margin-left: 0; padding: 20px 16px; }
+            section { padding: 24px 20px; }
+            .hero { padding: 36px 28px; }
+            .hero h1 { font-size: 28px; }
+            .steps { grid-template-columns: 1fr; }
+            .feature-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-header">
+        <div class="nav-logo">Togo<span>Logement</span></div>
+        <div class="nav-tagline">Cahier des charges v1.0</div>
+    </div>
+    <div class="nav-body">
+        <div class="nav-section">Projet</div>
+        <a href="#presentation"><span class="nav-icon">&#9679;</span> Présentation</a>
+        <a href="#acteurs"><span class="nav-icon">&#9679;</span> Acteurs et rôles</a>
+        <a href="#fonctionnalites"><span class="nav-icon">&#9679;</span> Fonctionnalités</a>
+        <a href="#architecture"><span class="nav-icon">&#9679;</span> Architecture</a>
+        <div class="nav-section">Cas d'utilisation</div>
+        <a href="#uc-visiteur"><span class="nav-icon">&#9679;</span> Visiteur</a>
+        <a href="#uc-proprietaire"><span class="nav-icon">&#9679;</span> Propriétaire</a>
+        <a href="#uc-locataire"><span class="nav-icon">&#9679;</span> Locataire</a>
+        <a href="#uc-admin"><span class="nav-icon">&#9679;</span> Administrateur</a>
+        <div class="nav-section">Processus</div>
+        <a href="#flux-location"><span class="nav-icon">&#9679;</span> Flux de location</a>
+        <a href="#scenarios"><span class="nav-icon">&#9679;</span> Scénarios détaillés</a>
+        <div class="nav-section">Données</div>
+        <a href="#entites"><span class="nav-icon">&#9679;</span> Entités</a>
+        <a href="#regles"><span class="nav-icon">&#9679;</span> Règles métier</a>
+        <div class="nav-section">Évolution</div>
+        <a href="#perspectives"><span class="nav-icon">&#9679;</span> Perspectives</a>
+        <a href="#roadmap"><span class="nav-icon">&#9679;</span> Roadmap</a>
+    </div>
+    <div class="nav-footer">
+        Version 1.0 &mdash; Mars 2026
+    </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Togo<span>Logement</span></h1>
+    <p>Plateforme de recherche et gestion de logements au Togo</p>
+    <div class="hero-badges">
+        <div class="hero-badge">&#127758; Bilingue FR / EN</div>
+        <div class="hero-badge">&#127968; Location & Achat</div>
+        <div class="hero-badge">&#128205; 6 villes couvertes</div>
+        <div class="hero-badge">&#128221; Contrats en ligne</div>
+        <div class="hero-badge">&#128506; Carte interactive</div>
+    </div>
+</div>
+
+<!-- PRESENTATION -->
+<section id="presentation">
+    <h2><span class="icon">&#128196;</span> Présentation du projet</h2>
+
+    <h3>Contexte</h3>
+    <p>Le marché immobilier togolais manque d'une plateforme centralisée permettant aux propriétaires de publier leurs biens et aux locataires/acheteurs de les trouver facilement. Les recherches se font principalement par le bouche-à-oreille, les réseaux sociaux ou les agences immobilières traditionnelles, sans outil numérique dédié et accessible.</p>
+
+    <h3>Objectif</h3>
+    <p>TogoLogement est une plateforme web moderne et bilingue (français/anglais) qui digitalise le marché immobilier togolais en offrant :</p>
+    <ul>
+        <li>Aux <strong>visiteurs</strong> : une recherche intuitive de logements avec carte interactive</li>
+        <li>Aux <strong>propriétaires</strong> : la publication et gestion de leurs biens, le suivi des demandes</li>
+        <li>Aux <strong>locataires</strong> : un processus de location dématérialisé (demande, contrat, signature)</li>
+        <li>Aux <strong>administrateurs</strong> : la supervision et modération de la plateforme</li>
+    </ul>
+
+    <h3>Périmètre géographique</h3>
+    <div class="stat-grid">
+        <div class="stat-card"><div class="stat-value">Lomé</div><div class="stat-label">Capitale</div></div>
+        <div class="stat-card"><div class="stat-value">Kara</div><div class="stat-label">Nord</div></div>
+        <div class="stat-card"><div class="stat-value">Sokodé</div><div class="stat-label">Centre</div></div>
+        <div class="stat-card"><div class="stat-value">Kpalimé</div><div class="stat-label">Plateaux</div></div>
+        <div class="stat-card"><div class="stat-value">Atakpamé</div><div class="stat-label">Plateaux</div></div>
+        <div class="stat-card"><div class="stat-value">Tsévié</div><div class="stat-label">Maritime</div></div>
+    </div>
+</section>
+
+<!-- ACTEURS -->
+<section id="acteurs">
+    <h2><span class="icon">&#128101;</span> Acteurs et rôles</h2>
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th>Rôle</th><th>Description</th><th>Accès principal</th></tr></thead>
+        <tbody>
+            <tr>
+                <td><span class="badge badge-green">&#128065; Visiteur</span></td>
+                <td>Utilisateur non connecté</td>
+                <td>Consulter les annonces, rechercher, filtrer, voir la carte, contacter un propriétaire</td>
+            </tr>
+            <tr>
+                <td><span class="badge badge-orange">&#127968; Propriétaire</span></td>
+                <td><code>ROLE_OWNER</code> — créé automatiquement à l'inscription</td>
+                <td>Publier et gérer ses biens, traiter les demandes de location, gérer les contrats</td>
+            </tr>
+            <tr>
+                <td><span class="badge badge-blue">&#128100; Locataire</span></td>
+                <td><code>ROLE_USER</code> — utilisateur connecté</td>
+                <td>Faire des demandes de location, signer des contrats, effectuer des paiements</td>
+            </tr>
+            <tr>
+                <td><span class="badge badge-purple">&#128272; Administrateur</span></td>
+                <td><code>ROLE_ADMIN</code> — accès complet</td>
+                <td>CRUD sur tous les biens, gestion des utilisateurs, activation/désactivation de comptes</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+    <p>L'inscription est <strong>gratuite</strong> et crée un compte propriétaire par défaut. Un administrateur peut désactiver un compte pour empêcher la connexion.</p>
+</section>
+
+<!-- FONCTIONNALITES -->
+<section id="fonctionnalites">
+    <h2><span class="icon">&#9889;</span> Fonctionnalités principales</h2>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">&#128269;</div>
+            <h4>Recherche avancée</h4>
+            <p>Recherche textuelle avec debounce, filtres multiples (type, ville, prix, pièces, meublé), tri par prix/date/surface, pagination.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128506;</div>
+            <h4>Carte interactive</h4>
+            <p>Carte plein écran Leaflet/OpenStreetMap avec marqueurs, popups de prévisualisation et filtres intégrés.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#127968;</div>
+            <h4>Gestion des biens</h4>
+            <p>Publication complète : titre FR/EN, type, prix, localisation GPS, caractéristiques, 12 équipements, upload multi-images.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128221;</div>
+            <h4>Contrats dématérialisés</h4>
+            <p>Génération automatique de PDF, signature électronique, suivi du statut, gestion des paiements.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128172;</div>
+            <h4>Contact direct</h4>
+            <p>Formulaire de contact, boutons WhatsApp et appel direct, compteurs de vues et contacts.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#127760;</div>
+            <h4>Bilingue FR / EN</h4>
+            <p>Interface entièrement traduite, détection automatique de la langue du navigateur, switch instantané.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128202;</div>
+            <h4>Dashboards par rôle</h4>
+            <p>Tableaux de bord personnalisés pour admin (stats globales), propriétaire (mes biens, demandes, contrats) et locataire.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128274;</div>
+            <h4>Sécurité JWT</h4>
+            <p>Authentification JWT stateless, protection des routes par rôle, vérification de compte actif, auto-logout.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128241;</div>
+            <h4>Responsive mobile-first</h4>
+            <p>Design adaptatif de 320px à 1536px+, navigation mobile, filtres en drawer, carrousels tactiles.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="architecture">
+    <h2><span class="icon">&#9881;</span> Architecture technique</h2>
+    <figure class="diagram">
+        <img src="diagrams/architecture.png" alt="Architecture TogoLogement">
+        <figcaption>Architecture globale — Frontend React + API Symfony + MySQL Docker</figcaption>
+    </figure>
+
+    <h3>Stack technologique</h3>
+    <div class="tech-grid">
+        <div class="tech-item"><span class="tech-icon">&#9883;</span> <div>React 18 + Vite<small>Frontend, SPA</small></div></div>
+        <div class="tech-item"><span class="tech-icon">&#127912;</span> <div>Tailwind CSS<small>Styling utility-first</small></div></div>
+        <div class="tech-item"><span class="tech-icon">&#128451;</span> <div>Zustand<small>State management</small></div></div>
+        <div class="tech-item"><span class="tech-icon">&#127760;</span> <div>i18next<small>Internationalisation FR/EN</small></div></div>
+        <div class="tech-item"><span class="tech-icon">&#128506;</span> <div>Leaflet<small>Cartes OpenStreetMap</small></div></div>
+        <div class="tech-item"><span class="tech-icon">&#127916;</span> <div>Framer Motion<small>Animations</small></div></div>
+        <div class="tech-item"><span class="tech-icon">&#9853;</span> <div>Symfony 6.4<small>Backend PHP</small></div></div>
+        <div class="tech-item"><span class="tech-icon">&#128640;</span> <div>API Platform 3<small>API REST/JSON-LD</small></div></div>
+        <div class="tech-item"><span class="tech-icon">&#128274;</span> <div>Lexik JWT<small>Authentification</small></div></div>
+        <div class="tech-item"><span class="tech-icon">&#128190;</span> <div>MySQL 8.0<small>Base de données</small></div></div>
+        <div class="tech-item"><span class="tech-icon">&#128206;</span> <div>Vich Uploader<small>Gestion fichiers</small></div></div>
+        <div class="tech-item"><span class="tech-icon">&#128196;</span> <div>Dompdf<small>Génération PDF</small></div></div>
+    </div>
+</section>
+
+<!-- UC VISITEUR -->
+<section id="uc-visiteur">
+    <h2><span class="icon">&#128065;</span> Cas d'utilisation — Visiteur</h2>
+    <figure class="diagram">
+        <img src="diagrams/uc-visiteur.png" alt="Cas d'utilisation Visiteur">
+    </figure>
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th style="width:80px">#</th><th style="width:220px">Cas d'utilisation</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>CU-V01</code></td><td>Consulter la page d'accueil</td><td>Biens mis en avant (carrousels location/achat), statistiques, guide en 3 étapes</td></tr>
+            <tr><td><code>CU-V02</code></td><td>Rechercher un bien</td><td>Recherche textuelle avec debounce sur les titres FR/EN</td></tr>
+            <tr><td><code>CU-V03</code></td><td>Filtrer les annonces</td><td>Type de bien, ville, fourchette de prix, pièces, meublé, statut, type de transaction</td></tr>
+            <tr><td><code>CU-V04</code></td><td>Trier les résultats</td><td>Plus récent, prix croissant/décroissant, surface décroissante</td></tr>
+            <tr><td><code>CU-V05</code></td><td>Basculer grille / carte</td><td>Toggle entre vue grille (PropertyCard) et vue carte interactive (MapView)</td></tr>
+            <tr><td><code>CU-V06</code></td><td>Voir le détail d'un bien</td><td>Galerie, caractéristiques, équipements, carte, contact, biens similaires. Vue compteur +1</td></tr>
+            <tr><td><code>CU-V07</code></td><td>Voir la carte interactive</td><td>Carte plein écran avec marqueurs, popups et filtres</td></tr>
+            <tr><td><code>CU-V08</code></td><td>Contacter un propriétaire</td><td>Formulaire : nom, email, téléphone, message. Compteur contact +1</td></tr>
+            <tr><td><code>CU-V09</code></td><td>Contact WhatsApp / Appel</td><td>Boutons d'accès direct WhatsApp et téléphone</td></tr>
+            <tr><td><code>CU-V10</code></td><td>S'inscrire</td><td>Nom, email, téléphone, mot de passe &rarr; ROLE_OWNER, connexion auto</td></tr>
+            <tr><td><code>CU-V11</code></td><td>Se connecter</td><td>Email + mot de passe &rarr; JWT &rarr; redirection par rôle</td></tr>
+            <tr><td><code>CU-V12</code></td><td>Changer la langue</td><td>Fran&ccedil;ais &harr; Anglais, préférence sauvegardée en localStorage</td></tr>
+        </tbody>
+    </table>
+    </div>
+</section>
+
+<!-- UC PROPRIETAIRE -->
+<section id="uc-proprietaire">
+    <h2><span class="icon">&#127968;</span> Cas d'utilisation — Propriétaire</h2>
+    <figure class="diagram">
+        <img src="diagrams/uc-proprietaire.png" alt="Cas d'utilisation Propriétaire">
+    </figure>
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th style="width:80px">#</th><th style="width:220px">Cas d'utilisation</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>CU-P01</code></td><td>Voir son tableau de bord</td><td>Stats : total biens, disponibles, loués, vues totales, contacts, demandes en attente</td></tr>
+            <tr><td><code>CU-P02</code></td><td>Publier un bien</td><td>Formulaire complet bilingue : type, prix, localisation GPS, caractéristiques, équipements, images</td></tr>
+            <tr><td><code>CU-P03</code></td><td>Modifier un bien</td><td>Modification de toutes les informations d'un bien dont on est propriétaire</td></tr>
+            <tr><td><code>CU-P04</code></td><td>Supprimer un bien</td><td>Suppression avec confirmation (images supprimées en cascade)</td></tr>
+            <tr><td><code>CU-P05</code></td><td>Uploader des images</td><td>Multi-upload : JPEG, PNG, WebP, GIF &mdash; max 5 Mo &mdash; nommage unique automatique</td></tr>
+            <tr><td><code>CU-P06</code></td><td>Supprimer une image</td><td>Suppression individuelle d'une photo</td></tr>
+            <tr><td><code>CU-P07</code></td><td>Voir les demandes</td><td>Liste des demandes re&ccedil;ues avec d&eacute;tails du locataire (profession, occupants, animaux...)</td></tr>
+            <tr><td><code>CU-P08</code></td><td>Accepter une demande</td><td>G&eacute;n&eacute;ration automatique du contrat PDF, signature propri&eacute;taire auto</td></tr>
+            <tr><td><code>CU-P09</code></td><td>Refuser une demande</td><td>Motif obligatoire, visible par le locataire</td></tr>
+            <tr><td><code>CU-P10</code></td><td>Voir les contrats</td><td>Liste avec d&eacute;tails financiers (loyer, caution, dates, statut)</td></tr>
+            <tr><td><code>CU-P11</code></td><td>T&eacute;l&eacute;charger un contrat PDF</td><td>Download du PDF g&eacute;n&eacute;r&eacute;</td></tr>
+            <tr><td><code>CU-P12</code></td><td>Confirmer un paiement</td><td>Marquer pay&eacute; &rarr; bien = "lou&eacute;", contrat = "actif"</td></tr>
+        </tbody>
+    </table>
+    </div>
+</section>
+
+<!-- UC LOCATAIRE -->
+<section id="uc-locataire">
+    <h2><span class="icon">&#128100;</span> Cas d'utilisation — Locataire</h2>
+    <figure class="diagram">
+        <img src="diagrams/uc-locataire.png" alt="Cas d'utilisation Locataire">
+    </figure>
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th style="width:80px">#</th><th style="width:220px">Cas d'utilisation</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>CU-L01</code></td><td>Faire une demande de location</td><td>Formulaire : occupants, profession, animaux, motif, date souhait&eacute;e, dur&eacute;e (3-36 mois), message</td></tr>
+            <tr><td><code>CU-L02</code></td><td>Voir ses demandes</td><td>Liste avec statut : en attente, accept&eacute;e, refus&eacute;e, annul&eacute;e</td></tr>
+            <tr><td><code>CU-L03</code></td><td>Annuler une demande</td><td>Possible uniquement si statut = en attente</td></tr>
+            <tr><td><code>CU-L04</code></td><td>Voir le motif de refus</td><td>Raison fournie par le propri&eacute;taire</td></tr>
+            <tr><td><code>CU-L05</code></td><td>Signer un contrat</td><td>Signature &eacute;lectronique &rarr; statut "sign&eacute;", date de signature enregistr&eacute;e</td></tr>
+            <tr><td><code>CU-L06</code></td><td>Effectuer un paiement</td><td>Choix m&eacute;thode : esp&egrave;ces, virement, mobile money, ch&egrave;que</td></tr>
+            <tr><td><code>CU-L07</code></td><td>T&eacute;l&eacute;charger le contrat PDF</td><td>Download du PDF du contrat</td></tr>
+        </tbody>
+    </table>
+    </div>
+</section>
+
+<!-- UC ADMIN -->
+<section id="uc-admin">
+    <h2><span class="icon">&#128272;</span> Cas d'utilisation — Administrateur</h2>
+    <figure class="diagram">
+        <img src="diagrams/uc-admin.png" alt="Cas d'utilisation Administrateur">
+    </figure>
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th style="width:80px">#</th><th style="width:220px">Cas d'utilisation</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><code>CU-A01</code></td><td>Voir le tableau de bord</td><td>Stats globales : total biens, disponibles, lou&eacute;s, nombre de propri&eacute;taires</td></tr>
+            <tr><td><code>CU-A02</code></td><td>G&eacute;rer tous les biens</td><td>CRUD complet sur tous les biens de la plateforme</td></tr>
+            <tr><td><code>CU-A03</code></td><td>Mettre en avant un bien</td><td>Marquer "featured" &rarr; affich&eacute; en carrousel page d'accueil</td></tr>
+            <tr><td><code>CU-A04</code></td><td>Voir les utilisateurs</td><td>Liste avec r&ocirc;le, nombre de biens, date d'inscription, statut</td></tr>
+            <tr><td><code>CU-A05</code></td><td>Activer / D&eacute;sactiver un compte</td><td>Toggle actif/inactif (sauf comptes admin). Connexion bloqu&eacute;e si inactif</td></tr>
+        </tbody>
+    </table>
+    </div>
+</section>
+
+<!-- FLUX LOCATION -->
+<section id="flux-location">
+    <h2><span class="icon">&#128260;</span> Flux de location — Processus complet</h2>
+    <figure class="diagram">
+        <img src="diagrams/flux-location.png" alt="Flux de location">
+        <figcaption>Processus complet : de la consultation du bien au contrat actif</figcaption>
+    </figure>
+
+    <h3>Les 4 &eacute;tapes cl&eacute;s</h3>
+    <div class="steps">
+        <div class="step">
+            <div class="step-num">1</div>
+            <h4>Demande</h4>
+            <p>Le locataire remplit le formulaire de demande avec ses informations personnelles</p>
+        </div>
+        <div class="step">
+            <div class="step-num">2</div>
+            <h4>D&eacute;cision</h4>
+            <p>Le propri&eacute;taire accepte (&rarr; contrat PDF auto) ou refuse (&rarr; motif obligatoire)</p>
+        </div>
+        <div class="step">
+            <div class="step-num">3</div>
+            <h4>Signature</h4>
+            <p>Le locataire signe le contrat &eacute;lectroniquement en ligne</p>
+        </div>
+        <div class="step">
+            <div class="step-num">4</div>
+            <h4>Paiement</h4>
+            <p>Paiement confirm&eacute; &rarr; contrat actif, bien marqu&eacute; lou&eacute;</p>
+        </div>
+    </div>
+</section>
+
+<!-- SCENARIOS -->
+<section id="scenarios">
+    <h2><span class="icon">&#128221;</span> Sc&eacute;narios d&eacute;taill&eacute;s</h2>
+
+    <div class="scenario">
+        <h4>CU-V10 : S'inscrire</h4>
+        <div class="meta"><span class="badge badge-green">Visiteur</span> &mdash; Pr&eacute;condition : aucune</div>
+        <ol>
+            <li>Le visiteur clique sur "S'inscrire"</li>
+            <li>Il remplit : nom, email, t&eacute;l&eacute;phone (optionnel), mot de passe (min. 6 caract&egrave;res)</li>
+            <li>Le syst&egrave;me v&eacute;rifie l'unicit&eacute; de l'email et valide les champs</li>
+            <li>Le compte est cr&eacute;&eacute; avec ROLE_OWNER</li>
+            <li>Connexion automatique via JWT</li>
+            <li>Redirection vers le dashboard propri&eacute;taire</li>
+        </ol>
+        <div class="alt">Alt : l'email existe d&eacute;j&agrave; &rarr; message d'erreur</div>
+    </div>
+
+    <div class="scenario">
+        <h4>CU-P02 : Publier un bien</h4>
+        <div class="meta"><span class="badge badge-orange">Propri&eacute;taire</span> &mdash; Pr&eacute;condition : connect&eacute;</div>
+        <ol>
+            <li>Le propri&eacute;taire clique sur "Nouveau bien"</li>
+            <li>Il remplit le formulaire bilingue (titre FR/EN, description, type, prix, ville, caract&eacute;ristiques, &eacute;quipements)</li>
+            <li>Il uploade des images (JPEG/PNG/WebP/GIF, max 5 Mo chacune)</li>
+            <li>Le syst&egrave;me assigne automatiquement le propri&eacute;taire connect&eacute;</li>
+            <li>Les infos de contact sont pr&eacute;-remplies depuis le profil utilisateur</li>
+            <li>Le bien est cr&eacute;&eacute; avec statut "disponible"</li>
+        </ol>
+        <div class="alt">Alt : image trop lourde (&gt;5 Mo) ou format non support&eacute; &rarr; erreur</div>
+    </div>
+
+    <div class="scenario">
+        <h4>CU-L01 : Faire une demande de location</h4>
+        <div class="meta"><span class="badge badge-blue">Locataire</span> &mdash; Pr&eacute;condition : connect&eacute;, bien disponible en location</div>
+        <ol>
+            <li>Le locataire ouvre la page d&eacute;tail d'un bien</li>
+            <li>Il clique sur "Demander &agrave; louer"</li>
+            <li>Il remplit : occupants, profession, animaux, motif, date souhait&eacute;e, dur&eacute;e, message</li>
+            <li>Le syst&egrave;me v&eacute;rifie les contraintes m&eacute;tier (pas son bien, pas de doublon, bien dispo)</li>
+            <li>La demande est cr&eacute;&eacute;e en statut "en attente"</li>
+        </ol>
+        <div class="alt">Alt : propre bien / doublon / bien non disponible &rarr; refus avec message</div>
+    </div>
+
+    <div class="scenario">
+        <h4>CU-P08 : Accepter une demande</h4>
+        <div class="meta"><span class="badge badge-orange">Propri&eacute;taire</span> &mdash; Pr&eacute;condition : demande en attente sur son bien</div>
+        <ol>
+            <li>Le propri&eacute;taire consulte les demandes re&ccedil;ues dans l'onglet "Demandes"</li>
+            <li>Il examine les d&eacute;tails du locataire (profession, occupants, animaux, motif)</li>
+            <li>Il clique sur "Accepter"</li>
+            <li>Le syst&egrave;me g&eacute;n&egrave;re automatiquement un contrat PDF via Dompdf</li>
+            <li>La demande passe en statut "accept&eacute;e"</li>
+            <li>Le contrat est cr&eacute;&eacute; avec loyer, caution, dates et conditions</li>
+            <li>Le propri&eacute;taire est consid&eacute;r&eacute; comme ayant sign&eacute;</li>
+        </ol>
+    </div>
+
+    <div class="scenario">
+        <h4>CU-A05 : D&eacute;sactiver un compte</h4>
+        <div class="meta"><span class="badge badge-purple">Administrateur</span> &mdash; Pr&eacute;condition : connect&eacute; admin</div>
+        <ol>
+            <li>L'admin consulte la liste des utilisateurs</li>
+            <li>Il clique sur le toggle "Activer/D&eacute;sactiver" pour un utilisateur</li>
+            <li>Le compte passe en statut inactif</li>
+            <li>L'utilisateur ne peut plus se connecter (UserChecker bloque l'authentification)</li>
+        </ol>
+        <div class="alt">Alt : l'utilisateur est admin &rarr; action impossible (protection)</div>
+    </div>
+</section>
+
+<!-- ENTITES -->
+<section id="entites">
+    <h2><span class="icon">&#128190;</span> Entit&eacute;s et donn&eacute;es</h2>
+
+    <h3>User</h3>
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th>Champ</th><th>Type</th><th>Contraintes</th></tr></thead>
+        <tbody>
+            <tr><td><code>email</code></td><td>varchar(180)</td><td>Unique, obligatoire, format email</td></tr>
+            <tr><td><code>password</code></td><td>varchar(255)</td><td>6-255 caract&egrave;res, hash&eacute; auto</td></tr>
+            <tr><td><code>name</code></td><td>varchar(255)</td><td>2-255 caract&egrave;res</td></tr>
+            <tr><td><code>phone</code></td><td>varchar(50)</td><td>Optionnel</td></tr>
+            <tr><td><code>roles</code></td><td>json</td><td>ROLE_USER par d&eacute;faut</td></tr>
+            <tr><td><code>active</code></td><td>boolean</td><td>true par d&eacute;faut</td></tr>
+            <tr><td><code>createdAt</code></td><td>datetime</td><td>Auto &agrave; la cr&eacute;ation</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h3>Property</h3>
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th>Champ</th><th>Type</th><th>Contraintes</th></tr></thead>
+        <tbody>
+            <tr><td><code>titleFr</code> / <code>titleEn</code></td><td>varchar(255)</td><td>Obligatoire</td></tr>
+            <tr><td><code>descriptionFr</code> / <code>descriptionEn</code></td><td>text</td><td>Optionnel</td></tr>
+            <tr><td><code>type</code></td><td>varchar(20)</td><td>apartment, house, room, studio, villa</td></tr>
+            <tr><td><code>listingType</code></td><td>varchar(20)</td><td>location, achat</td></tr>
+            <tr><td><code>status</code></td><td>varchar(20)</td><td>available, rented, sold</td></tr>
+            <tr><td><code>price</code></td><td>int</td><td>&gt; 0</td></tr>
+            <tr><td><code>currency</code></td><td>varchar(10)</td><td>FCFA, EUR, USD</td></tr>
+            <tr><td><code>city</code></td><td>relation ManyToOne</td><td>Obligatoire</td></tr>
+            <tr><td><code>owner</code></td><td>relation ManyToOne</td><td>Auto-assign&eacute;</td></tr>
+            <tr><td><code>rooms</code> / <code>bedrooms</code> / <code>bathrooms</code></td><td>int</td><td>&ge; 0</td></tr>
+            <tr><td><code>surface</code></td><td>int</td><td>&gt; 0 (m&sup2;)</td></tr>
+            <tr><td><code>latitude</code> / <code>longitude</code></td><td>decimal(10,7)</td><td>Coordonn&eacute;es GPS</td></tr>
+            <tr><td><code>furnished</code> / <code>featured</code> / <code>negotiable</code></td><td>boolean</td><td>false par d&eacute;faut</td></tr>
+            <tr><td><code>images</code></td><td>relation OneToMany</td><td>Cascade persist/remove</td></tr>
+            <tr><td><code>amenities</code></td><td>relation ManyToMany</td><td>12 &eacute;quipements</td></tr>
+            <tr><td><code>viewCount</code> / <code>contactCount</code></td><td>int</td><td>0, incr&eacute;mentation atomique</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h3>RentalRequest</h3>
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th>Champ</th><th>Type</th><th>Contraintes</th></tr></thead>
+        <tbody>
+            <tr><td><code>property</code> / <code>tenant</code></td><td>relations ManyToOne</td><td>Obligatoire</td></tr>
+            <tr><td><code>status</code></td><td>varchar(20)</td><td>pending, accepted, rejected, cancelled</td></tr>
+            <tr><td><code>message</code></td><td>text</td><td>Optionnel</td></tr>
+            <tr><td><code>rejectionReason</code></td><td>text</td><td>Obligatoire si refus</td></tr>
+            <tr><td><code>desiredMoveInDate</code></td><td>date</td><td>Optionnel</td></tr>
+            <tr><td><code>duration</code></td><td>int</td><td>&gt; 0 (mois)</td></tr>
+            <tr><td><code>occupants</code></td><td>int</td><td>&gt; 0</td></tr>
+            <tr><td><code>profession</code></td><td>varchar(255)</td><td>Optionnel</td></tr>
+            <tr><td><code>hasPets</code></td><td>varchar(10)</td><td>yes / no</td></tr>
+            <tr><td><code>moveReason</code></td><td>varchar(100)</td><td>work, study, family, bigger, cheaper, other</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h3>Contract</h3>
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th>Champ</th><th>Type</th><th>Contraintes</th></tr></thead>
+        <tbody>
+            <tr><td><code>rentalRequest</code></td><td>relation OneToOne</td><td>Unique</td></tr>
+            <tr><td><code>property</code> / <code>owner</code> / <code>tenant</code></td><td>relations</td><td>Obligatoire</td></tr>
+            <tr><td><code>startDate</code> / <code>endDate</code></td><td>date</td><td>&mdash;</td></tr>
+            <tr><td><code>monthlyRent</code></td><td>int</td><td>&gt; 0 (FCFA)</td></tr>
+            <tr><td><code>deposit</code></td><td>int</td><td>&ge; 0</td></tr>
+            <tr><td><code>status</code></td><td>varchar(30)</td><td>draft, pending_signature, signed, active, terminated</td></tr>
+            <tr><td><code>paymentMethod</code></td><td>varchar(20)</td><td>cash, bank_transfer, mobile_money, check</td></tr>
+            <tr><td><code>paymentStatus</code></td><td>varchar(20)</td><td>unpaid, partial, paid</td></tr>
+            <tr><td><code>pdfFilename</code></td><td>varchar(255)</td><td>G&eacute;n&eacute;r&eacute; automatiquement</td></tr>
+        </tbody>
+    </table>
+    </div>
+</section>
+
+<!-- REGLES METIER -->
+<section id="regles">
+    <h2><span class="icon">&#128220;</span> R&egrave;gles m&eacute;tier</h2>
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th style="width:60px">#</th><th>R&egrave;gle</th><th style="width:90px">Priorit&eacute;</th></tr></thead>
+        <tbody>
+            <tr><td><code>R01</code></td><td>L'inscription est gratuite et cr&eacute;e un compte <code>ROLE_OWNER</code>. L'email doit &ecirc;tre unique.</td><td><span class="priority priority-high">Critique</span></td></tr>
+            <tr><td><code>R02</code></td><td>Le propri&eacute;taire est auto-assign&eacute; au bien cr&eacute;&eacute;. Les infos de contact sont pr&eacute;-remplies depuis le profil.</td><td><span class="priority priority-high">Critique</span></td></tr>
+            <tr><td><code>R03</code></td><td>Demande de location : uniquement sur un bien disponible en location, pas sur son propre bien, pas de doublon en attente.</td><td><span class="priority priority-high">Critique</span></td></tr>
+            <tr><td><code>R04</code></td><td>Acceptation d'une demande : g&eacute;n&egrave;re automatiquement un contrat PDF. Le propri&eacute;taire signe &agrave; l'acceptation.</td><td><span class="priority priority-high">Critique</span></td></tr>
+            <tr><td><code>R05</code></td><td>Refus d'une demande : motif obligatoire, visible par le locataire.</td><td><span class="priority priority-medium">Importante</span></td></tr>
+            <tr><td><code>R06</code></td><td>Annulation : seul le locataire peut annuler, uniquement si la demande est en attente.</td><td><span class="priority priority-medium">Importante</span></td></tr>
+            <tr><td><code>R07</code></td><td>Signature du locataire &rarr; contrat passe en statut "sign&eacute;".</td><td><span class="priority priority-high">Critique</span></td></tr>
+            <tr><td><code>R08</code></td><td>Paiement marqu&eacute; "pay&eacute;" &rarr; bien passe en "lou&eacute;", contrat en "actif".</td><td><span class="priority priority-high">Critique</span></td></tr>
+            <tr><td><code>R09</code></td><td>Un admin peut d&eacute;sactiver un compte &rarr; l'utilisateur ne peut plus se connecter (UserChecker).</td><td><span class="priority priority-medium">Importante</span></td></tr>
+            <tr><td><code>R10</code></td><td>Les compteurs de vues et contacts sont incr&eacute;ment&eacute;s de mani&egrave;re atomique (requ&ecirc;te SQL directe).</td><td><span class="priority priority-low">Standard</span></td></tr>
+            <tr><td><code>R11</code></td><td>Images : max 5 Mo, formats JPEG/PNG/WebP/GIF, nommage unique automatique via Vich Uploader.</td><td><span class="priority priority-medium">Importante</span></td></tr>
+        </tbody>
+    </table>
+    </div>
+</section>
+
+<!-- PERSPECTIVES -->
+<section id="perspectives">
+    <h2><span class="icon">&#128302;</span> Perspectives d'avenir</h2>
+
+    <p>TogoLogement est con&ccedil;u comme une base solide et &eacute;volutive. Voici les axes d'&eacute;volution envisag&eacute;s pour les prochaines versions :</p>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">&#128178;</div>
+            <h4>Paiement en ligne int&eacute;gr&eacute;</h4>
+            <p>Int&eacute;gration de <strong>TMoney</strong>, <strong>Flooz</strong> (mobile money togolais) et passerelles comme <strong>Stripe</strong> ou <strong>PayDunya</strong> pour les paiements de loyer et caution directement sur la plateforme.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128276;</div>
+            <h4>Notifications en temps r&eacute;el</h4>
+            <p>Notifications push (web + email + SMS) pour les nouvelles demandes, acceptations, signatures, paiements et rappels d'&eacute;ch&eacute;ance de loyer.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128241;</div>
+            <h4>Application mobile</h4>
+            <p>Application native iOS/Android (React Native ou Flutter) pour une exp&eacute;rience mobile optimale avec notifications push, g&eacute;olocalisation et mode hors-ligne.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128172;</div>
+            <h4>Messagerie int&eacute;gr&eacute;e</h4>
+            <p>Chat en temps r&eacute;el entre propri&eacute;taires et locataires pour faciliter les &eacute;changes sans quitter la plateforme. WebSocket via Mercure.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#127775;</div>
+            <h4>Avis et notations</h4>
+            <p>Syst&egrave;me d'avis v&eacute;rifi&eacute;s : les locataires notent les biens et propri&eacute;taires apr&egrave;s une location, cr&eacute;ant un climat de confiance.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128200;</div>
+            <h4>Analytics avanc&eacute;s</h4>
+            <p>Tableau de bord enrichi pour les propri&eacute;taires : &eacute;volution des vues, taux de conversion, comparatif avec le march&eacute;, estimation de prix.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128270;</div>
+            <h4>Recherche par zone</h4>
+            <p>Dessiner une zone sur la carte pour rechercher les biens dans un p&eacute;rim&egrave;tre pr&eacute;cis. Recherche par proximit&eacute; (rayon autour d'un point).</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#127891;</div>
+            <h4>V&eacute;rification d'identit&eacute;</h4>
+            <p>KYC (Know Your Customer) pour v&eacute;rifier l'identit&eacute; des propri&eacute;taires et locataires. Badge "v&eacute;rifi&eacute;" pour renforcer la confiance.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128187;</div>
+            <h4>API publique</h4>
+            <p>API ouverte pour les agences immobili&egrave;res et partenaires : publication crois&eacute;e, widgets int&eacute;grables, flux de donn&eacute;es immobili&egrave;res.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#127757;</div>
+            <h4>Expansion r&eacute;gionale</h4>
+            <p>Extension &agrave; d'autres villes du Togo puis aux pays voisins (B&eacute;nin, Ghana, Burkina Faso) avec adaptation des devises et r&eacute;glementations.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#129302;</div>
+            <h4>Assistant IA</h4>
+            <p>Chatbot intelligent pour aider les visiteurs &agrave; trouver un bien adapt&eacute; &agrave; leurs crit&egrave;res, recommandations personnalis&eacute;es bas&eacute;es sur l'historique.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">&#128247;</div>
+            <h4>Visite virtuelle 360&deg;</h4>
+            <p>Int&eacute;gration de photos 360&deg; et visites virtuelles pour permettre aux locataires de visiter un bien &agrave; distance avant de se d&eacute;placer.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+    <h2><span class="icon">&#128197;</span> Roadmap</h2>
+
+    <div class="timeline">
+        <div class="timeline-item done">
+            <div class="timeline-dot">&#10003;</div>
+            <h4>Version 1.0 &mdash; MVP <span class="timeline-badge tb-done">Livr&eacute;</span></h4>
+            <p>Plateforme compl&egrave;te : recherche, publication, demandes de location, contrats, administration. Frontend React + API Symfony + MySQL.</p>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot">2</div>
+            <h4>Version 1.1 &mdash; Am&eacute;liorations UX <span class="timeline-badge tb-progress">En cours</span></h4>
+            <p>Notifications email (Symfony Mailer), am&eacute;lioration du responsive, favoris (sauvegarder des biens), profil utilisateur &eacute;ditable, dark mode.</p>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot">3</div>
+            <h4>Version 1.2 &mdash; Paiement & Messagerie <span class="timeline-badge tb-planned">Planifi&eacute;</span></h4>
+            <p>Int&eacute;gration TMoney/Flooz, paiement de loyer en ligne, messagerie temps r&eacute;el (Mercure), rappels d'&eacute;ch&eacute;ance automatiques.</p>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot">4</div>
+            <h4>Version 2.0 &mdash; Mobile & Intelligence <span class="timeline-badge tb-planned">Planifi&eacute;</span></h4>
+            <p>Application mobile React Native, avis v&eacute;rifi&eacute;s, recommandations IA, analytics avanc&eacute;s, visite virtuelle 360&deg;.</p>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot">5</div>
+            <h4>Version 3.0 &mdash; Expansion <span class="timeline-badge tb-planned">Vision</span></h4>
+            <p>Expansion B&eacute;nin/Ghana/Burkina, API publique pour agences, v&eacute;rification d'identit&eacute; KYC, marketplace de services (d&eacute;m&eacute;nagement, assurance).</p>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<script>
+// Scroll spy
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav a[href^="#"]');
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach(a => {
+                a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+            });
+        }
+    });
+}, { rootMargin: '-20% 0px -60% 0px' });
+sections.forEach(s => observer.observe(s));
+
+// Smooth scroll for nav links
+navLinks.forEach(a => {
+    a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+});
+</script>
+
+</body>
+</html>

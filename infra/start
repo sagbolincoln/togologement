@@ -1,0 +1,13 @@
+#!/bin/bash
+
+DOCKER_COMPOSE_FILE="docker-compose.yml"
+
+echo "Using $DOCKER_COMPOSE_FILE"
+
+if [ "$1" = "start" ]; then
+  docker-compose -f $DOCKER_COMPOSE_FILE up -d --build
+elif [ "$1" = "stop" ]; then
+  docker-compose -f $DOCKER_COMPOSE_FILE down --remove-orphans
+else
+  docker-compose -f $DOCKER_COMPOSE_FILE $@
+fi
